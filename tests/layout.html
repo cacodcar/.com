@@ -61,6 +61,26 @@ async function check(w,txt,src) {
   if (el("name").offsetHeight > lineHeight*1.5) errors.push("name wrapped");
   const taglineLine = parseFloat(frame.contentWindow.getComputedStyle(tagline).lineHeight);
   if (w>736 && txt===100 && tagline.offsetHeight > taglineLine*1.5) errors.push("desktop tagline wrapped");
+  const description = el("questions").querySelector("em");
+  const punctuation = d.createRange();
+  punctuation.selectNodeContents(description.nextSibling);
+  const colon = punctuation.getBoundingClientRect();
+  const lastLine = Array.from(description.getClientRects()).at(-1);
+  if (colon.top >= lastLine.bottom || colon.bottom <= lastLine.top) errors.push("detached inFAQs colon");
+  const logos = [...d.querySelectorAll(".marks .project-logo")];
+  if (logos.length !== 3) errors.push("missing project logo");
+  for (const logo of logos) {
+    const box = logo.getBoundingClientRect();
+    const caption = logo.nextElementSibling.getBoundingClientRect();
+    const icon = frame.contentWindow.getComputedStyle(logo, "::before");
+    const name = frame.contentWindow.getComputedStyle(logo, "::after");
+    if (icon.backgroundImage === "none" || name.backgroundImage !== icon.backgroundImage ||
+        parseFloat(icon.borderRadius) !== 0 || icon.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+        box.height < parseFloat(icon.height) + parseFloat(name.height) ||
+        box.bottom > caption.top || Math.abs(box.left + box.right - caption.left - caption.right) > 2)
+      errors.push("project layout " + logo.getAttribute("aria-label"));
+    if (txt===100 && box.top !== logos[0].getBoundingClientRect().top) errors.push("projects wrapped");
+  }
   if (w<=736 && txt===100) {
     const sea = el("shore");
     const density = sea.width/sea.clientWidth;

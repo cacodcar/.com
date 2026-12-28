@@ -1,4 +1,5 @@
 """Build the static site with shared navigation and page layout."""
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -61,6 +62,12 @@ def fill(template, regions):
     return template
 
 
+def versioned_asset(name):
+    """Keep cached styles and navigation in sync with the page markup."""
+    content = (PROJECT / "dist" / "assets" / name).read_bytes()
+    return f"{name}?v={sha256(content).hexdigest()[:12]}"
+
+
 def layout(content, links, title, root, *, kind="", script="", metadata=""):
     template = (SOURCE / "layout.html").read_text(encoding="utf-8")
     quiet = kind in {"reading", "archive"}
@@ -71,6 +78,8 @@ def layout(content, links, title, root, *, kind="", script="", metadata=""):
         "metadata": metadata or f'<meta name="description" content="{escape(title)} · Rahul Kakodkar">',
         "home": root or "#home",
         "root": root,
+        "stylesheet": versioned_asset("site.css"),
+        "navigation": versioned_asset("navigation.js"),
         "page_class": f' class="{kind}"' if kind else "",
         "extra_css": f'  <link rel="stylesheet" href="../assets/{css}.css">\n' if css else "",
         "script": script,

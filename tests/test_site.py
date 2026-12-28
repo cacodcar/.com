@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 import json
 import unittest
+from urllib.parse import urlsplit
 
 from tools import build, bundle
 
@@ -49,7 +50,7 @@ class WebsiteTests(unittest.TestCase):
             else:
                 self.assertTrue(url.startswith(("https://", "mailto:", "bibliography/", "inFAQs/", "etc/#")))
         for resource in links.resources:
-            self.assertTrue((bundle.ROOT / resource).is_file())
+            self.assertTrue((bundle.ROOT / urlsplit(resource).path).is_file())
 
     def test_embedded_assets(self):
         page = bundle.bundle()
@@ -288,7 +289,7 @@ class EtcTests(unittest.TestCase):
 class QuestionsTests(unittest.TestCase):
     def test_shared_navigation(self):
         from tools import questions, publications
-        from urllib.parse import urljoin, urlsplit
+        from urllib.parse import urljoin
         data = questions.load()
         self.assertEqual(data["source_hash"], questions.fingerprint())
         articles = ["inFAQs/" + post["slug"] + ".html" for post in data["published"]]
@@ -320,7 +321,7 @@ class QuestionsTests(unittest.TestCase):
                 if path.startswith("inFAQs/"):
                     self.assertNotIn("shore.js", html)
                     self.assertIn("../assets/reading.css", page.resources)
-                    self.assertIn("../assets/navigation.js", page.resources)
+                    self.assertIn("../assets/" + build.versioned_asset("navigation.js"), page.resources)
         self.assertIn("Answers to questions nobody asked me.", outputs["inFAQs/index.html"])
         archive = outputs["inFAQs/index.html"].split('<ul class="article-list">')[1].split("</ul>")[0]
         self.assertEqual([urljoin("inFAQs/", url) for url in Links(archive).urls], articles)
@@ -354,7 +355,9 @@ class QuestionsTests(unittest.TestCase):
             for folder in ("tools", "src"):
                 shutil.copytree(build.PROJECT / folder, root / folder,
                                 ignore=shutil.ignore_patterns(".quarto", "_rendered", "_menu.json"))
-            (root / "dist").mkdir()
+            (root / "dist/assets").mkdir(parents=True)
+            for asset in ("site.css", "navigation.js"):
+                shutil.copy(bundle.ASSETS / asset, root / "dist/assets")
             (root / "src/inFAQs/example.qmd").write_text("""---
 title: "Supply & demand?"
 date: 2030-03-14
