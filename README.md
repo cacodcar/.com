@@ -91,6 +91,8 @@ python3 -m http.server 8001 --bind 127.0.0.1 --directory "$preview"
 
 Open http://127.0.0.1:8001/test.html. Check the table and the animation result. The tests replace the motion media query in temporary copies to verify automatic playback and reduced motion independently. Use the buttons to inspect the layouts. Also check keyboard navigation and focus return, on-device touch targets, motion and battery use before launch.
 
-## Scope
+## GitHub Pages
 
-Examples still link to their existing addresses. This project contains no deployment workflow or DNS configuration.
+Under **Settings → Pages**, choose **GitHub Actions** as the source. To release the site, select **Actions → Publish website → Run workflow** on `main`. The workflow builds and checks the site, then uploads only `dist/`. Pushing commits alone does not deploy the site.
+
+Energy Systems still links to the existing Google Sites page. Move that page or update the link before pointing the custom domain at this site.
