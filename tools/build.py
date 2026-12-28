@@ -132,6 +132,28 @@ def pages(snapshot, data=None):
     return result
 
 
+def build_apps(source, destination):
+    """Copy only static app entry points and their browser assets into dist/apps."""
+    apps = sorted(source.glob("*/public"))
+    for folder in apps:
+        name = folder.parent.name
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+            raise ValueError(f"Invalid app folder name: {name}")
+        if folder.parent.is_symlink() or folder.is_symlink():
+            raise ValueError(f"App directories cannot be symlinks: {name}")
+        if not (folder / "index.html").is_file():
+            raise ValueError(f"Missing app entry point: {folder}/index.html")
+        for path in folder.rglob("*"):
+            if path.is_symlink() or path.name.startswith(".") or path.name == "node_modules":
+                raise ValueError(f"Keep this file outside the public app directory: {path}")
+
+    # This directory is generated. Drop stale routes and assets on each build.
+    if destination.exists():
+        shutil.rmtree(destination)
+    for folder in apps:
+        shutil.copytree(folder, destination / folder.parent.name)
+
+
 def main():
     snapshot = publications.snapshot()
     data = questions.prepare()
@@ -143,6 +165,7 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(html, encoding="utf-8")
     shutil.copytree(questions.PROJECT / "assets", destination / ARCHIVE / "assets", dirs_exist_ok=True)
+    build_apps(PROJECT / "apps", destination / "apps")
     questions.INDEX.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

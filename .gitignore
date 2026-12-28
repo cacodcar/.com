@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 /Cacodcar-Homepage.html
+/dist/apps/
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example

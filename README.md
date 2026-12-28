@@ -31,6 +31,10 @@ The bundle embeds Cormorant Garamond variable Latin fonts from @fontsource-varia
 * The water layer uses the device pixel ratio up to 4×, with a 4,800-pixel width limit and a 9.5-megapixel area budget. The full-page star layer has its own resolution limit.
 * Motion starts automatically unless the device requests reduced motion. A circled play icon means the waves are paused. Press it to play. A pair of pause bars means motion is on. Playback stops in a hidden tab and resumes on return unless paused. The static image remains available if canvas initialization fails.
 
+## Apps
+
+Each app gets a folder under [apps/](apps/). The build copies `apps/<name>/public/` to `dist/apps/<name>/`. Git ignores this generated output. Keep each app’s tests, notes and build tools alongside its `public/` folder.
+
 ## Writing inFAQs
 
 Edit articles in this repository under `src/inFAQs/`. The Quarto sources, figures and generated articles live together here.
