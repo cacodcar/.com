@@ -120,8 +120,8 @@ h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.3
 .project-logo::before,.project-logo::after {content:"";background:var(--logo) no-repeat}
 .project-logo::before {width:3.8em;height:3.8em;background-size:350%}
 .project-logo::after {height:1.9em}
-.energia {--logo:url("energia.png")}
-.energia::before {background-position:1.9% 50%}
+.energia {--logo:url("energia-logo-dark.png")}
+.energia::before {background-size:385%;background-position:3.6% 54%}
 .energia::after {width:5.6em;background-size:146%;background-position:97% 60%}
 .gana {--logo:url("gana.png")}
 .gana::before {background-position:4% 50%}
