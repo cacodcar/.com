@@ -118,16 +118,16 @@ h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.3
 /* Each original PNG contains the icon on the left and the wordmark on the right. */
 .project-logo {display:grid;justify-items:center;gap:.4em}
 .project-logo::before,.project-logo::after {content:"";background:var(--logo) no-repeat}
-.project-logo::before {width:3.8em;aspect-ratio:1;border-radius:50%}
+.project-logo::before {width:3.8em;height:3.8em;background-size:350%}
 .project-logo::after {height:1.9em}
 .energia {--logo:url("energia.png")}
-.energia::before {background-color:#103b14;background-size:399%;background-position:4.3% 50%}
+.energia::before {background-position:1.9% 50%}
 .energia::after {width:5.6em;background-size:146%;background-position:97% 60%}
 .gana {--logo:url("gana.png")}
-.gana::before {background-color:#713344;background-size:324%;background-position:2.4% 50%}
+.gana::before {background-position:4% 50%}
 .gana::after {width:4.7em;background-size:152%;background-position:92% 31%}
 .vaelchi {--logo:url("vaelchi.png")}
-.vaelchi::before {background-color:#214457;background-size:283%;background-position:5% 50%}
+.vaelchi::before {width:4.6em;background-size:315%;background-position:7% 50%}
 .vaelchi::after {width:5.6em;background-size:166%;background-position:93% 56%}
 .questions,.publications {max-width:65rem}
 .publications ul {margin-top:clamp(2rem,3.05vw,3.4rem)}

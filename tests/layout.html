@@ -74,8 +74,9 @@ async function check(w,txt,src) {
     const caption = logo.nextElementSibling.getBoundingClientRect();
     const icon = frame.contentWindow.getComputedStyle(logo, "::before");
     const name = frame.contentWindow.getComputedStyle(logo, "::after");
-    if (icon.backgroundImage === "none" || name.backgroundImage === "none" ||
-        icon.width !== icon.height || box.height < parseFloat(icon.height) + parseFloat(name.height) ||
+    if (icon.backgroundImage === "none" || name.backgroundImage !== icon.backgroundImage ||
+        parseFloat(icon.borderRadius) !== 0 || icon.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+        box.height < parseFloat(icon.height) + parseFloat(name.height) ||
         box.bottom > caption.top || Math.abs(box.left + box.right - caption.left - caption.right) > 2)
       errors.push("project layout " + logo.getAttribute("aria-label"));
     if (txt===100 && box.top !== logos[0].getBoundingClientRect().top) errors.push("projects wrapped");
