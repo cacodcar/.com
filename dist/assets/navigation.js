@@ -63,7 +63,7 @@
   const normalize = value => value.toLowerCase().normalize("NFKD")
     .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const links = new Map();
-  for (const link of document.querySelectorAll("main a, nav a:not(.start)")) {
+  for (const link of document.querySelectorAll("main a, nav a:not(.start), #article-index a")) {
     if (nav.contains(link) && link.href === location.origin + location.pathname) {
       link.setAttribute("aria-current", "page");
     }

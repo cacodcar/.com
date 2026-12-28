@@ -24,7 +24,7 @@ The bundle embeds Cormorant Garamond variable Latin fonts from @fontsource-varia
 ## Editing
 
 * Edit shared navigation and assets in `src/layout.html`, homepage content in `src/index.html` and publication controls in `src/bibliography/index.html`. Run `python3 tools/build.py` after changes. Keep the generated pages with their sources.
-* Search indexes the displayed links, image names, menu groups and keywords in the rendered HTML. It does not crawl the linked sites.
+* Search indexes links, image names, menu groups and keywords in the rendered HTML. Every page includes all published inFAQs articles in its search index.
 * Edit the styles and scripts directly in `dist/assets/`. The `tide.js` file stores the desktop island outline, phone outline, sand and stars. The desktop profile follows the original beach diagonal. The phone profile uses thousandths of the viewport width, with space reserved below the wordmark.
 * In `shore.js`, closely spaced waves near the foam give way to wider gaps behind the name, introduction and profile links. A new crest enters from the lower left every four seconds. It travels through the contours, slows down as they get closer together and passes beneath the foam. Each crest keeps moving toward the sand across the 12-second loop.
 * Each visit gets a fresh arrangement of sand and stars. A seed chosen on page load keeps the sand in place through resizes. The script caches the foam and calculates when a crest reaches each point on the beach. That timing drives the grains up the beach and back. Grains farther inland move less and respond later. Sand glints and stars pulse independently.
@@ -40,8 +40,8 @@ Each app gets a folder under [apps/](apps/). The build copies `apps/<name>/publi
 Edit articles in this repository under `src/inFAQs/`. The Quarto sources, figures and generated articles live together here.
 
 1. Edit an existing `.qmd` file or add a new one with a lowercase, hyphenated filename. Include a title, author, YYYY-MM-DD date and optional search keywords in the front matter. Store figures under `src/inFAQs/assets/`.
-2. To change the two featured homepage questions, edit `featured` in `src/inFAQs/index.qmd`. The archive and menus list published articles newest first.
-3. Run `python3 tools/build.py` from the repository root. When the source changes, this runs Quarto and refreshes the HTML in `src/inFAQs/_rendered/` and the menu data in `src/questions.json` automatically. Keep these generated files with the source for offline builds.
+2. The homepage shows up to four published questions, newest first. The inFAQs navigation link and **All Questions →** open the full archive. Set `draft: true` to exclude a post from these lists and search.
+3. Run `python3 tools/build.py` from the repository root. When the source changes, this runs Quarto and refreshes the HTML in `src/inFAQs/_rendered/` and the article index in `src/questions.json` automatically. Keep these generated files with the source for offline builds.
 4. Review `/inFAQs/` and the article pages under `dist/inFAQs/`. These pages share the site header, navigation, local fonts and search. The reading area uses a still shoreline. Equations use native MathML with the original TeX embedded.
 
 ## Editing Etc.
@@ -94,5 +94,3 @@ Open http://127.0.0.1:8001/test.html. Check the table and the animation result. 
 ## GitHub Pages
 
 Under **Settings → Pages**, choose **GitHub Actions** as the source. To release the site, select **Actions → Publish website → Run workflow** on `main`. The workflow builds and checks the site, then uploads only `dist/`. Pushing commits alone does not deploy the site.
-
-Energy Systems still links to the existing Google Sites page. Move that page or update the link before pointing the custom domain at this site.

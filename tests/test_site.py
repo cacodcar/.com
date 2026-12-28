@@ -39,7 +39,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("I build software to optimize <br>systems under uncertainty.</p>", html)
         self.assertIn(">Scholar</a>", html)
         self.assertIn(">My Stuff:</h2>", html)
-        self.assertIn(">answer to questions nobody asked me:</em>", html)
+        self.assertIn(">answers to questions nobody asked me:</em>", html)
         self.assertNotIn("test.html", html)
         links = Links(html)
         self.assertEqual(sum("gist.github.com/" in s for s in links.urls), 11)
@@ -75,16 +75,19 @@ class WebsiteTests(unittest.TestCase):
             nearest = min(phone, key=lambda point: abs(point[0] - x))
             self.assertAlmostEqual(nearest[1], y, delta=12)
 
-    def test_featured_posts(self):
+    def test_recent_questions(self):
         template = (build.SOURCE / "index.html").read_text()
-        posts = json.loads((build.SOURCE / "questions.json").read_text())
-        posts["published"][0]["title"] = "A & B <example>"
-        page = build.render(template, posts)
-        self.assertEqual(page.count("A &amp; B &lt;example&gt;"), 2)
-        self.assertEqual(Links(page).urls, Links(build.build()).urls)
-        posts["featured"][0] = "unpublished"
-        with self.assertRaises(ValueError):
-            build.render(template, posts)
+        posts = [{"slug": f"post-{i}", "title": f"A & B <{i}>"} for i in range(6)]
+        for n in (0, 1, 2, 4, 6):
+            with self.subTest(published=n):
+                page = build.render(template, {"published": posts[:n]})
+                section = page.split('id="questions"')[1].split("</section>")[0]
+                recent = Links(section.split("<ul>")[1].split("</ul>")[0]).urls
+                self.assertEqual(recent, [f"inFAQs/post-{i}.html" for i in range(min(n, 4))])
+                self.assertIn('href="inFAQs/">All Questions</a>', section)
+                self.assertEqual(page.count("A &amp; B &lt;"), n + min(n, 4))
+        with self.assertRaisesRegex(ValueError, "duplicate slug"):
+            build.render(template, {"published": posts + [posts[0]]})
 
 class BibliographyTests(unittest.TestCase):
     def setUp(self):
@@ -105,9 +108,9 @@ class BibliographyTests(unittest.TestCase):
     def test_homepage_links(self):
         html = build.build()
         self.assertIn('aria-label="Home">...,</a>', html)
-        self.assertIn(f'<h2 id="questions"><a href="{build.ARCHIVE}">InFAQs</a>', html)
+        self.assertIn(f'<h2 id="questions"><a href="{build.ARCHIVE}">inFAQs</a>', html)
         self.assertLess(html.index('id="software"'), html.index('id="recent"'))
-        self.assertIn('>Full bibliography</a>', html)
+        self.assertIn('href="bibliography/">Full Bibliography</a>', html)
         dois = [s for s in Links(html).urls if s.startswith("https://doi.org/")]
         self.assertEqual(dois, [self.entries[k]["url"] for k in (
             "doi_d5bb52124bae", "doi_4813ec013665", "sundar2025techno", "montano2025modeling")])
@@ -130,7 +133,7 @@ class BibliographyTests(unittest.TestCase):
         html = build.build(bibliography=True)
         self.assertEqual(html, (bundle.ROOT / "bibliography/index.html").read_text())
         self.assertTrue(self.entries.keys() <= Links(html).ids)
-        self.assertNotIn("All questions", html + build.build())
+        self.assertEqual(re.findall(r"<h2>(.*?)</h2>", html), list(self.source.SECTIONS))
         groups = re.findall(r'<section data-type="(.*?)">.*?<ol>(.*?)</ol>', html, re.S)
         self.assertEqual([name for name, _ in groups], list(self.source.SECTIONS))
         self.assertEqual([body.count("<li ") for _, body in groups], [12, 5, 1, 28, 5, 2])
@@ -295,9 +298,16 @@ class QuestionsTests(unittest.TestCase):
             with self.subTest(page=path):
                 self.assertEqual(html, (bundle.ROOT / path).read_text(encoding="utf-8"))
                 self.assertNotIn("cacodcar.github.io/inFAQs", html)
-                self.assertNotIn("All questions", html)
-                menu = html.split("<summary>inFAQs,</summary>")[1].split("</details>")[0]
-                self.assertEqual([urljoin(path, url) for url in Links(menu).urls], articles)
+                nav = html.split("<nav ")[1].split("</nav>")[0]
+                self.assertNotIn("<summary>inFAQs", nav)
+                self.assertNotIn("All Questions", nav)
+                self.assertNotIn("/resources/examples/", nav)
+                self.assertIn(">inFAQs,</a>", nav)
+                targets = [urljoin(path, url) for url in Links(nav).urls]
+                self.assertEqual(targets.count("inFAQs/"), 1)
+                self.assertTrue(set(articles).isdisjoint(targets))
+                index = html.split('id="article-index" hidden>')[1].split("</div>")[0]
+                self.assertEqual([urljoin(path, url) for url in Links(index).urls], articles)
                 page = Links(html)
                 for url in page.urls + page.resources:
                     if url.startswith("#"):
@@ -311,6 +321,7 @@ class QuestionsTests(unittest.TestCase):
                     self.assertNotIn("shore.js", html)
                     self.assertIn("../assets/reading.css", page.resources)
                     self.assertIn("../assets/navigation.js", page.resources)
+        self.assertIn("Answers to questions nobody asked me.", outputs["inFAQs/index.html"])
         archive = outputs["inFAQs/index.html"].split('<ul class="article-list">')[1].split("</ul>")[0]
         self.assertEqual([urljoin("inFAQs/", url) for url in Links(archive).urls], articles)
 
@@ -353,6 +364,10 @@ keywords: economics
 
 Sample article.
 """, encoding="utf-8")
+            for name, date in (("earlier", "2028-01-12"), ("newest", "2032-06-15"), ("draft", "2033-01-01")):
+                (root / f"src/inFAQs/{name}.qmd").write_text(
+                    f"---\ntitle: {name}\nauthor: Author\ndate: {date}\n"
+                    f"draft: {str(name == 'draft').lower()}\n---\n\nSample.\n", encoding="utf-8")
             subprocess.run([sys.executable, "tools/build.py"], cwd=root, check=True, capture_output=True)
             new = (root / "dist/inFAQs/example.html").read_text(encoding="utf-8")
             self.assertIn("Sample article.", new)
@@ -362,7 +377,13 @@ Sample article.
                 if path.relative_to(root / "dist").as_posix() in redirects:
                     continue
                 html = path.read_text(encoding="utf-8")
-                menu = html.split("<summary>inFAQs,</summary>")[1].split("</details>")[0]
-                self.assertIn("Supply &amp; demand?", menu)
+                index = html.split('id="article-index" hidden>')[1].split("</div>")[0]
+                self.assertIn("Supply &amp; demand?", index)
+                self.assertNotIn("draft.html", index)
             archive = (root / "dist/inFAQs/index.html").read_text(encoding="utf-8")
-            self.assertIn('href="example.html"', archive.split('<ul class="article-list">')[1])
+            articles = Links(archive.split('<ul class="article-list">')[1].split("</ul>")[0]).urls
+            self.assertEqual(articles[:3], ["newest.html", "example.html", "earlier.html"])
+            self.assertNotIn("draft.html", articles)
+            home = (root / "dist/index.html").read_text(encoding="utf-8")
+            recent = home.split('id="questions"')[1].split("<ul>")[1].split("</ul>")[0]
+            self.assertEqual(Links(recent).urls, ["inFAQs/" + url for url in articles[:4]])

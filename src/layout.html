@@ -29,9 +29,6 @@
         <details>
           <summary>resources,</summary>
           <div class="popup">
-            <span>Examples</span>
-            <a href="https://www.cacodcar.com/resources/examples/energy-systems">Energy Systems</a>
-
             <span>Software</span>
             <a href="https://energiapy.readthedocs.io/en/latest/">Energia</a>
             <a href="https://gana.readthedocs.io/en/latest/">Gana</a>
@@ -53,12 +50,7 @@
 
           </div>
         </details>
-        <details>
-          <summary>inFAQs,</summary>
-          <div class="popup">
-{{menu_questions}}
-          </div>
-        </details>
+        <a href="{{root}}inFAQs/" data-keywords="all questions archive">inFAQs,</a>
         <a href="{{root}}bibliography/" data-keywords="papers publications talks citations posters research">bibliography,</a>
         <details>
           <summary>etc.</summary>
@@ -89,6 +81,9 @@
     <input autofocus type="search" id="query" placeholder="Search questions, papers and resources" autocomplete="off">
     <p role="status"></p>
     <ul id="results"></ul>
+    <div id="article-index" hidden>
+{{article_index}}
+    </div>
   </dialog>
   <script src="{{root}}assets/navigation.js"></script>
 {{#motion}}

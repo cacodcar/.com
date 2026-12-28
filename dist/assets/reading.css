@@ -23,10 +23,6 @@ h1 {margin:0;line-height:1.08;letter-spacing:-.024em;text-wrap:balance}
 }
 .article-list a {font-size:clamp(1.7rem,2.54vw,2.55rem);line-height:1.2;text-wrap:pretty}
 .article-list a::after {content:"";position:absolute;inset:0}
-.article-list li::after,.back::before {
-  content:"";display:block;width:1.2em;height:.8em;align-self:center;background:currentColor;
-  clip-path:polygon(0 46%,88% 46%,61% 6%,65% 1%,100% 50%,65% 99%,61% 94%,88% 54%,0 54%);
-}
 .article-list li::after {color:var(--light)}
 .article-list li:has(a:is(:hover,:focus-visible))::after {color:var(--gold)}
 time {font-variant-numeric:lining-nums;color:var(--light);font-size:1.18rem}

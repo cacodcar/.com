@@ -29,7 +29,6 @@
           (year && year !== row.dataset.year) || !terms.every(term => words.includes(term)));
         if (!row.hidden) count++;
       }
-      section.querySelector("h2 span").textContent = count;
       section.hidden = !count;
     }
     const total = visible().length;

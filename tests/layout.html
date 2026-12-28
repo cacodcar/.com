@@ -92,8 +92,18 @@ async function check(w,txt,src) {
     errors.push("home label");
   checkHeader();
   if (d.querySelectorAll(".citation").length !== 4 ||
+      !nav.querySelector(":scope > a[href='inFAQs/']") ||
       !d.querySelector("#questions a[href='inFAQs/']"))
     errors.push("missing links");
+  for (const selector of [".questions", ".publications"]) {
+    const section = d.querySelector(selector);
+    const link = section.querySelector(".section-link");
+    const box = link.getBoundingClientRect();
+    const arrow = frame.contentWindow.getComputedStyle(link, "::after");
+    if (box.height < 44 || Math.abs(box.right - section.getBoundingClientRect().right) > 1 ||
+        arrow.content === "none" || parseFloat(arrow.width) <= 0)
+      errors.push("archive link at " + selector);
+  }
   const summary = d.querySelector("nav summary");
   summary.click();
   checkHeader();
@@ -197,6 +207,16 @@ async function checkLibrary() {
     const shore = doc.querySelector("#shore").height;
     if (doc.documentElement.scrollWidth > width || rows().length !== 53)
       throw Error("Publications layout at "+width+" / "+zoom);
+    const find = doc.getElementById("find");
+    if (find.closest("nav").hidden) doc.getElementById("menu").click();
+    find.click();
+    const query = doc.getElementById("query");
+    query.value = "apples economics";
+    query.dispatchEvent(new Event("input"));
+    if (!doc.querySelector("#results a[href$='why-is-buying-and-selling-apples-hard.html']"))
+      throw Error("Question search from bibliography");
+    doc.getElementById("search").close();
+    if (!doc.getElementById("menu").hidden) doc.getElementById("menu").click();
     change("type","Articles");
     change("year","2026");
     const first = rows()[0];
@@ -205,6 +225,10 @@ async function checkLibrary() {
     if (rows()[1] !== first) throw Error("Sort");
     change("q","Bolivia");
     if (rows().length !== 1 || rows()[0] !== first) throw Error("Search");
+    const headings = doc.querySelectorAll("#library section:not([hidden]) h2");
+    if (headings.length !== 1 || headings[0].textContent !== "Articles" ||
+        doc.querySelector("#library [role=status]").textContent !== "1 result")
+      throw Error("Publication headings or filtered result total");
     change("q","absent-title");
     await wait(200);
     if (rows().length || !doc.querySelector("#export").disabled ||
