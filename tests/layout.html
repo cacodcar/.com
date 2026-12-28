@@ -48,7 +48,8 @@ async function check(w,txt,src) {
   const narrow = !menu.hidden;
   const motion = el("motion");
   const icon = motion.querySelector("svg").getBoundingClientRect();
-  for (const node of [el("name"),d.querySelector(".tagline")]) {
+  const tagline = d.querySelector(".tagline");
+  for (const node of [el("name"),tagline]) {
     const range = d.createRange();
     range.selectNodeContents(node);
     for (const r of range.getClientRects()) {
@@ -58,6 +59,8 @@ async function check(w,txt,src) {
   }
   const lineHeight = parseFloat(frame.contentWindow.getComputedStyle(el("name")).lineHeight);
   if (el("name").offsetHeight > lineHeight*1.5) errors.push("name wrapped");
+  const taglineLine = parseFloat(frame.contentWindow.getComputedStyle(tagline).lineHeight);
+  if (w>736 && txt===100 && tagline.offsetHeight > taglineLine*1.5) errors.push("desktop tagline wrapped");
   if (w<=736 && txt===100) {
     const sea = el("shore");
     const density = sea.width/sea.clientWidth;
