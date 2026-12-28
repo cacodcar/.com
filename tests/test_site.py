@@ -36,10 +36,10 @@ class WebsiteTests(unittest.TestCase):
     def test_homepage(self):
         html = build.build()
         self.assertEqual(html, (bundle.ROOT / "index.html").read_text())
-        self.assertIn("I build software to optimize <br>systems under uncertainty.</p>", html)
+        self.assertIn("I build software to optimize systems under uncertainty</p>", html)
         self.assertIn(">Scholar</a>", html)
         self.assertIn(">My Stuff:</h2>", html)
-        self.assertIn(">answers to questions nobody asked me:</em>", html)
+        self.assertIn("<em>answers to questions nobody asked me</em>:", html)
         self.assertNotIn("test.html", html)
         links = Links(html)
         self.assertEqual(sum("gist.github.com/" in s for s in links.urls), 11)

@@ -172,6 +172,7 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   #menu[aria-expanded="true"] path {d:path("M4 4L20 20M4 20L20 4")}
   body:not(.enhanced) header,body:not(.enhanced) nav {flex-wrap:wrap}
   body:not(.enhanced) .popup {position:static;max-width:79vw}
+  .tagline {font-size:min(3.4vw,1.75rem)}
   .contacts {width:min(74%,34rem)}
   .marks {width:100%}
 }
@@ -182,12 +183,13 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .brand {font-size:clamp(1.2rem,5.22vw,1.5rem);gap:.38em}
   .brand img {width:2em}
   h1 {font-size:min(13.62vw,15.6cqw,5.5rem);letter-spacing:-.021em;margin-top:clamp(8.5rem,46vw,16.25rem)}
-  .tagline {font-size:clamp(1.25rem,6.64vw,1.92rem);margin-top:2.25rem;line-height:1.44}
+  .tagline {font-size:clamp(1.25rem,6.64vw,1.92rem);margin-top:2.25rem;line-height:1.44;text-wrap:balance}
   .contacts {width:100%;max-width:30rem;font-size:clamp(1rem,4.25vw,1.35rem);margin-top:3.55rem}
   .contacts a {width:auto;min-width:2.9em}
   .questions,.software,.publications {margin-top:6.25rem}
   h2 {font-size:clamp(2.2rem,9.5vw,3rem)}
-  h2 em {display:block;font-size:.624em;line-height:1.35;margin:.38em 0 0}
+  #questions span {display:block;line-height:.86;margin-top:.2em;text-wrap:balance}
+  h2 em {font-size:.624em;margin:0}
   .questions ul {font-size:clamp(1.25rem,5.5vw,1.62rem);margin-top:1.65rem}
   .questions li+li {margin-top:.08em}
   .marks {font-size:clamp(1rem,4.1vw,1.26rem);margin-top:2.55rem}
@@ -215,7 +217,6 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   header {gap:.25rem}
   .contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .marks a {flex-wrap:wrap}
-  .tagline br {display:none}
 }
 @container(max-width:13rem){
   #motion {right:0;width:1.6rem;height:1.6rem;background:var(--sea)}

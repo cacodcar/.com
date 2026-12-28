@@ -16,7 +16,7 @@ The entire repository is public. Keep private work and credentials elsewhere.
 
 1. Put the files the browser needs in `public/`. Use relative paths such as `./app.js` so the app also works under a GitHub Pages project URL. An app with its own compiler can build into this folder.
 2. Commit the browser files alongside the app. The site build uses the files directly and runs no app-specific installers or build scripts.
-3. Run `python3 tools/build.py` from the repository root and preview `/apps/dispatch-demo/` on the [local server](../README.md#preview).
+3. Run `python3 tools/build.py` from the repository root and preview `/apps/dispatch-demo/` on the [local server](../CONTRIBUTING.md#preview).
 
 Each build refreshes `dist/apps/` from the apps that have a `public/index.html`. Edit the originals under `apps/`. Removing an app's `public/` folder retires its route on the next build.
 
