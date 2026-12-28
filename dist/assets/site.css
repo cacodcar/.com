@@ -188,7 +188,8 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .contacts a {width:auto;min-width:2.9em}
   .questions,.software,.publications {margin-top:6.25rem}
   h2 {font-size:clamp(2.2rem,9.5vw,3rem)}
-  h2 em {display:block;font-size:.624em;line-height:1.35;margin:.38em 0 0}
+  #questions span {display:block;line-height:.86;margin-top:.2em;text-wrap:balance}
+  h2 em {font-size:.624em;margin:0}
   .questions ul {font-size:clamp(1.25rem,5.5vw,1.62rem);margin-top:1.65rem}
   .questions li+li {margin-top:.08em}
   .marks {font-size:clamp(1rem,4.1vw,1.26rem);margin-top:2.55rem}
