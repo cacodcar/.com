@@ -1,4 +1,4 @@
--- Use the article front matter for both the menu and the archive.
+-- Keep the archive, homepage and search index in the same publication order.
 local stringify = pandoc.utils.stringify
 
 function Meta(meta)
@@ -30,18 +30,15 @@ function Meta(meta)
     if a.iso == b.iso then return a.url < b.url end
     return a.iso > b.iso
   end)
-  local menu = {featured = {}, published = {}}
-  for _, slug in ipairs(meta.featured) do
-    table.insert(menu.featured, stringify(slug))
-  end
+  local index = {published = {}}
   for _, item in ipairs(questions) do
-    table.insert(menu.published, {
+    table.insert(index.published, {
       slug = item.slug, title = stringify(item.title), author = stringify(item.author),
       keywords = item.keywords and stringify(item.keywords) or "", date = item.iso
     })
   end
   local output = assert(io.open("_menu.json", "w"))
-  output:write(quarto.json.encode(menu))
+  output:write(quarto.json.encode(index))
   output:close()
   meta.questions = questions
   return meta

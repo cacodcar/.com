@@ -161,7 +161,7 @@ def sections(entries, dates):
         paper = entries[key]
         groups[category(key, paper)].append(item(key, paper))
     return "\n".join(
-        f'<section data-type="{name}"><h2>{name} (<span>{len(items)}</span>)</h2>'
+        f'<section data-type="{name}"><h2>{name}</h2>'
         f'<ol>{"".join(items)}</ol></section>' for name, items in groups.items() if items)
 
 

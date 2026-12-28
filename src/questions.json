@@ -1,8 +1,4 @@
 {
-  "featured": [
-    "whats-your-research-about",
-    "why-is-buying-and-selling-apples-hard"
-  ],
   "published": [
     {
       "author": "Rahul Kakodkar",
@@ -19,5 +15,5 @@
       "title": "What’s your research about?"
     }
   ],
-  "source_hash": "9c8cdd4198b04bdc719a55bda1367906011caaf5b69355fb26054b403d83db6f"
+  "source_hash": "6d82e979cff35764b102bb88e6a14b1a9b6eacd59f6b4dbcddc3536377f57833"
 }

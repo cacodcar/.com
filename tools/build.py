@@ -49,10 +49,7 @@ def question_links(data, root):
             raise ValueError(f"Missing title for {slug}")
         keywords = escape(post.get("keywords", ""))
         links[slug] = f'<a href="{root}{ARCHIVE}{slug}.html" data-keywords="{keywords}">{title}</a>'
-    featured = data["featured"]
-    if len(featured) != 2 or len(set(featured)) != 2 or not set(featured) <= links.keys():
-        raise ValueError("Select two distinct published questions")
-    return links
+    return list(links.values())
 
 
 def fill(template, regions):
@@ -77,7 +74,7 @@ def layout(content, links, title, root, *, kind="", script="", metadata=""):
         "page_class": f' class="{kind}"' if kind else "",
         "extra_css": f'  <link rel="stylesheet" href="../assets/{css}.css">\n' if css else "",
         "script": script,
-        "menu_questions": "\n".join(links.values()),
+        "article_index": "\n".join(links),
         "menu_etc": etc_links("" if kind == "etc" else root + "etc/"),
         "content": content,
     })
@@ -97,7 +94,7 @@ def render(template, data, snapshot=None, bibliography=False):
         return layout(content, links, "Publications", root,
                       script='<script src="../assets/library.js"></script>')
     content = fill(template, {
-        "featured_questions": "\n".join(f"<li>{links[slug]}</li>" for slug in data["featured"]),
+        "recent_questions": "\n".join(f"<li>{link}</li>" for link in links[:4]),
         "publications": "\n".join(f"<li>{publications.citation(k, p)}</li>"
                                   for k, p in publications.recent(entries, dates)),
     })
