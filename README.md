@@ -93,4 +93,6 @@ Open http://127.0.0.1:8001/test.html. Check the table and the animation result. 
 
 ## GitHub Pages
 
-Under **Settings → Pages**, choose **GitHub Actions** as the source. To release the site, select **Actions → Publish website → Run workflow** on `main`. The workflow builds and checks the site, then uploads only `dist/`. Pushing commits alone does not deploy the site.
+Under **Settings → Pages**, choose **GitHub Actions** as the source. Every merge or direct push to `main` starts [Publish website](https://github.com/cacodcar/cacodcar.com/actions/workflows/pages.yml). Once the build and checks pass, GitHub Pages publishes only `dist/`. Changes on other branches stay off the live site.
+
+To republish the current version without a new commit, select **Actions → Publish website → Run workflow** and choose `main`.
