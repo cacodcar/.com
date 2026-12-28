@@ -105,7 +105,7 @@ h1 {
 .contacts a:first-child img {width:1.72em}
 .contacts a:nth-child(2) img {width:2em}
 .contacts a:nth-child(3) img {width:1.66em}
-.contacts a:hover img,.marks a:hover img {filter:brightness(1.15)}
+.contacts a:hover img,.marks a:hover .project-logo {filter:brightness(1.15)}
 .questions,.software,.publications {margin-top:clamp(5.6rem,8.31vw,9.25rem)}
 h2 {font-size:clamp(2.45rem,3.82vw,3.85rem);line-height:1.18;letter-spacing:-.02em;margin-inline-start:-.035em}
 h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.35em}
@@ -114,10 +114,21 @@ h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.3
 .questions li a {display:inline-flex;align-items:center;min-height:2.75rem}
 .questions a:hover,.popup a:hover,#results a:hover {text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
 .marks {width:86%;margin-top:clamp(2.12rem,3.3vw,3.9rem);font-size:clamp(1.22rem,1.73vw,1.85rem)}
-.marks a {grid-template-rows:2.65em auto;gap:.68em}
-.marks img {width:7.4em}
-.marks a:nth-child(2) img {width:7.14em}
-.marks a:last-child img {width:7.95em}
+.marks a {gap:.4em;line-height:1.25;text-wrap:balance}
+/* Each original PNG contains the icon on the left and the wordmark on the right. */
+.project-logo {display:grid;justify-items:center;gap:.4em}
+.project-logo::before,.project-logo::after {content:"";background:var(--logo) no-repeat}
+.project-logo::before {width:3.8em;aspect-ratio:1;border-radius:50%}
+.project-logo::after {height:1.9em}
+.energia {--logo:url("energia.png")}
+.energia::before {background-color:#103b14;background-size:399%;background-position:4.3% 50%}
+.energia::after {width:5.6em;background-size:146%;background-position:97% 60%}
+.gana {--logo:url("gana.png")}
+.gana::before {background-color:#713344;background-size:324%;background-position:2.4% 50%}
+.gana::after {width:4.7em;background-size:152%;background-position:92% 31%}
+.vaelchi {--logo:url("vaelchi.png")}
+.vaelchi::before {background-color:#214457;background-size:283%;background-position:5% 50%}
+.vaelchi::after {width:5.6em;background-size:166%;background-position:93% 56%}
 .questions,.publications {max-width:65rem}
 .publications ul {margin-top:clamp(2rem,3.05vw,3.4rem)}
 .publications li+li {margin-top:clamp(2.1rem,3.25vw,3.6rem)}
@@ -192,11 +203,7 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   h2 em {font-size:.624em;margin:0}
   .questions ul {font-size:clamp(1.25rem,5.5vw,1.62rem);margin-top:1.65rem}
   .questions li+li {margin-top:.08em}
-  .marks {font-size:clamp(1rem,4.1vw,1.26rem);margin-top:2.55rem}
-  .marks a {grid-template-rows:2.3em auto;gap:.72em}
-  .marks img {width:6.15em}
-  .marks a:nth-child(2) img {width:5.75em}
-  .marks a:last-child img {width:6.95em}
+  .marks {font-size:clamp(.875rem,4.1vw,1.26rem);margin-top:2.55rem;gap:.5em}
   #motion {right:.65rem;top:var(--pause-y,18rem);transform:translateY(-50%)}
 }
 .page {container-type:inline-size;position:relative}
@@ -204,9 +211,6 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .publications li+li {margin-top:2.7rem}
 }
 @container(max-width:20.6rem){
-  .marks {display:grid;gap:1.25rem}
-  .marks a {display:flex;gap:1em;text-align:left}
-  .marks a img,.marks a:nth-child(2) img,.marks a:last-child img {width:6.3em}
   .contacts {flex-wrap:wrap;gap:1em .6em}
   .contacts a {min-width:3.15em}
   h1 {font-size:15.3cqw}
@@ -216,7 +220,9 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .brand img {width:1.58em}
   header {gap:.25rem}
   .contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .marks a {flex-wrap:wrap}
+}
+@container(max-width:17rem){
+  .marks {display:grid;justify-content:center;gap:2rem}
 }
 @container(max-width:13rem){
   #motion {right:0;width:1.6rem;height:1.6rem;background:var(--sea)}

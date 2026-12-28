@@ -68,7 +68,7 @@
       link.setAttribute("aria-current", "page");
     }
     const group = link.closest("details")?.querySelector("summary")?.textContent || "";
-    const alt = link.querySelector("img")?.alt;
+    const alt = link.querySelector("img")?.alt || link.querySelector('[role="img"]')?.getAttribute("aria-label");
     const row = link.closest("#library li");
     if (row && !link.matches(".actions a[aria-label]")) continue;
     const title = (row || link).querySelector(".paper-title")?.textContent;

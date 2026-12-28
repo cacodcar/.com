@@ -22,9 +22,9 @@ def bundle():
     css = (ASSETS / "site.css").read_text(encoding="utf-8")
     license_text = (ASSETS / "OFL.txt").read_text(encoding="utf-8")
     css = re.sub(r'url\("([\w.-]+)"\)', lambda m: f'url("{data_uri(m[1])}")', css)
-    html = html.replace('<link rel="stylesheet" href="assets/site.css">',
-                        f"<!-- {license_text} -->\n<style>\n{css}</style>")
-    html = re.sub(r'<script src="assets/([\w.-]+)"></script>',
+    html = re.sub(r'<link rel="stylesheet" href="assets/site\.css\?v=[a-f0-9]+">',
+                  lambda _: f"<!-- {license_text} -->\n<style>\n{css}</style>", html)
+    html = re.sub(r'<script src="assets/([\w.-]+)(?:\?v=[a-f0-9]+)?"></script>',
                   lambda m: "<script>\n" + (ASSETS / m[1]).read_text(encoding="utf-8") + "</script>", html)
     return re.sub(r'"assets/([\w.-]+)"', lambda m: f'"{data_uri(m[1])}"', html)
 
