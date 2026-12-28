@@ -1,0 +1,4 @@
+src/bibliography/publications.bib -text
+src/inFAQs/*.qmd text eol=lf
+src/inFAQs/_quarto.yml text eol=lf
+src/inFAQs/_includes/* text eol=lf

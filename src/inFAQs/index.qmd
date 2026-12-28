@@ -1,0 +1,9 @@
+---
+title: inFAQs
+archive: true
+featured:
+  - whats-your-research-about
+  - why-is-buying-and-selling-apples-hard
+---
+
+Research articles by Rahul Kakodkar.

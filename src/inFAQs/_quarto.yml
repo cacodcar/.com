@@ -1,0 +1,16 @@
+project:
+  type: default
+  output-dir: _rendered
+  render:
+    - "*.qmd"
+
+lang: en
+format:
+  html:
+    minimal: true
+    template: _includes/page.html
+    html-math-method: mathml
+    date-format: "MMMM D, YYYY"
+    toc: false
+filters:
+  - _includes/articles.lua

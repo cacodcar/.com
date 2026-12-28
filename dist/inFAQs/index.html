@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082126">
+  <meta name="description" content="inFAQs · Rahul Kakodkar">
+  <title>inFAQs · cacodcar.com</title>
+  <link rel="icon" href="../assets/cashew.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body id="home" class="archive">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="page">
+    <header>
+      <a href="../" class="brand"><img src="../assets/cashew.png" width="57" height="57" alt="">cacodcar.com</a>
+      <button class="icon" id="menu" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a class="start" href="../" aria-label="Home">...,</a>
+        <details>
+          <summary>resources,</summary>
+          <div class="popup">
+            <span>Examples</span>
+            <a href="https://www.cacodcar.com/resources/examples/energy-systems">Energy Systems</a>
+
+            <span>Software</span>
+            <a href="https://energiapy.readthedocs.io/en/latest/">Energia</a>
+            <a href="https://gana.readthedocs.io/en/latest/">Gana</a>
+            <a href="https://pv-planner.streamlit.app/?utm_medium=oembed">PV Planner</a>
+            <a href="https://vaelchi.readthedocs.io/en/latest/index.html">Vaelchi</a>
+
+            <span>Scripts</span>
+            <a href="https://gist.github.com/cacodcar/428371499f379f4d42e379f00c7d2900">settings.json</a>
+            <a href="https://gist.github.com/cacodcar/f5d00a1ba9c6c56012a21fe371afd765">tasks.json</a>
+            <a href="https://gist.github.com/cacodcar/2c186321268fe52b6e2d30c071faf084">ruff.toml</a>
+            <a href="https://gist.github.com/cacodcar/40cf2dbe16808d5aa403eecc218dc452">MicrosoftPowerShell_profile.ps1</a>
+            <a href="https://gist.github.com/cacodcar/2f65f020b8ff6423f75af1b78b3a9e78">.zshrc</a>
+            <a href="https://gist.github.com/cacodcar/adbc762d2f41fcb3ba84ef29320ed659">tox.ini</a>
+            <a href="https://gist.github.com/cacodcar/dd6ec1d16b5431d968b5dc8b02ce9f45">environment.yml</a>
+            <a href="https://gist.github.com/cacodcar/b3e0fac8c00e06ad530fdf94d6d4fc02">package.yml</a>
+            <a href="https://gist.github.com/cacodcar/5a3ed55f3e80f76f253bfa34d2f3fc47">pre-commit</a>
+            <a href="https://gist.github.com/cacodcar/906150ddf5655e5dfe48af85af87db93">pyproject.toml</a>
+            <a href="https://gist.github.com/cacodcar/538f792cec2fb2811ac79aa69192b104">conf.py</a>
+
+          </div>
+        </details>
+        <details>
+          <summary>inFAQs,</summary>
+          <div class="popup">
+<a href="../inFAQs/why-is-buying-and-selling-apples-hard.html" data-keywords="markets prices economics optimization">Why is buying and selling apples hard?</a>
+<a href="../inFAQs/whats-your-research-about.html" data-keywords="energy systems modeling uncertainty">What’s your research about?</a>
+          </div>
+        </details>
+        <a href="../bibliography/" data-keywords="papers publications talks citations posters research">bibliography,</a>
+        <details>
+          <summary>etc.</summary>
+          <div class="popup">
+<a href="../etc/#art-i-made">Art I Made</a>
+<a href="../etc/#music-i-like">Music I Like</a>
+<a href="../etc/#quizzes">Quizzes</a>
+<a href="../etc/#in-media">In Media</a>
+          </div>
+        </details>
+        <button type="button" id="find" class="icon" aria-label="Search" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.7"/><path d="m16 16 6 6"/></svg>
+          <span>Search</span>
+        </button>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+<h1>inFAQs</h1>
+      <p>Research articles by Rahul Kakodkar.</p>
+      <ul class="article-list">
+        <li>
+          <a href="why-is-buying-and-selling-apples-hard.html">Why is buying and selling apples hard?</a>
+          <time datetime="2025-11-16">November 16, 2025</time>
+        </li>
+        <li>
+          <a href="whats-your-research-about.html">What’s your research about?</a>
+          <time datetime="2025-11-15">November 15, 2025</time>
+        </li>
+      </ul>
+    </main>
+  </div>
+  <dialog id="search" aria-labelledby="search-label">
+    <form method="dialog">
+      <label id="search-label" for="query">Search cacodcar.com</label>
+      <button class="icon" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </form>
+    <input autofocus type="search" id="query" placeholder="Search questions, papers and resources" autocomplete="off">
+    <p role="status"></p>
+    <ul id="results"></ul>
+  </dialog>
+  <script src="../assets/navigation.js"></script>
+</body>
+</html>

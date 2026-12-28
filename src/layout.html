@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082126">
+  {{metadata}}
+  <title>{{title}} · cacodcar.com</title>
+  <link rel="icon" href="{{root}}assets/cashew.png">
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+{{extra_css}}</head>
+<body id="home"{{page_class}}>
+  <a class="skip" href="#content">Skip to content</a>
+{{#motion}}
+  <div class="art" aria-hidden="true">
+    <img id="beach" src="{{root}}assets/beach.png" alt="">
+    <canvas id="shore"></canvas>
+    <canvas id="sky"></canvas>
+  </div>
+{{/motion}}
+  <div class="page">
+    <header>
+      <a href="{{home}}" class="brand"><img src="{{root}}assets/cashew.png" width="57" height="57" alt="">cacodcar.com</a>
+      <button class="icon" id="menu" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a class="start" href="{{home}}" aria-label="Home">...,</a>
+        <details>
+          <summary>resources,</summary>
+          <div class="popup">
+            <span>Examples</span>
+            <a href="https://www.cacodcar.com/resources/examples/energy-systems">Energy Systems</a>
+
+            <span>Software</span>
+            <a href="https://energiapy.readthedocs.io/en/latest/">Energia</a>
+            <a href="https://gana.readthedocs.io/en/latest/">Gana</a>
+            <a href="https://pv-planner.streamlit.app/?utm_medium=oembed">PV Planner</a>
+            <a href="https://vaelchi.readthedocs.io/en/latest/index.html">Vaelchi</a>
+
+            <span>Scripts</span>
+            <a href="https://gist.github.com/cacodcar/428371499f379f4d42e379f00c7d2900">settings.json</a>
+            <a href="https://gist.github.com/cacodcar/f5d00a1ba9c6c56012a21fe371afd765">tasks.json</a>
+            <a href="https://gist.github.com/cacodcar/2c186321268fe52b6e2d30c071faf084">ruff.toml</a>
+            <a href="https://gist.github.com/cacodcar/40cf2dbe16808d5aa403eecc218dc452">MicrosoftPowerShell_profile.ps1</a>
+            <a href="https://gist.github.com/cacodcar/2f65f020b8ff6423f75af1b78b3a9e78">.zshrc</a>
+            <a href="https://gist.github.com/cacodcar/adbc762d2f41fcb3ba84ef29320ed659">tox.ini</a>
+            <a href="https://gist.github.com/cacodcar/dd6ec1d16b5431d968b5dc8b02ce9f45">environment.yml</a>
+            <a href="https://gist.github.com/cacodcar/b3e0fac8c00e06ad530fdf94d6d4fc02">package.yml</a>
+            <a href="https://gist.github.com/cacodcar/5a3ed55f3e80f76f253bfa34d2f3fc47">pre-commit</a>
+            <a href="https://gist.github.com/cacodcar/906150ddf5655e5dfe48af85af87db93">pyproject.toml</a>
+            <a href="https://gist.github.com/cacodcar/538f792cec2fb2811ac79aa69192b104">conf.py</a>
+
+          </div>
+        </details>
+        <details>
+          <summary>inFAQs,</summary>
+          <div class="popup">
+{{menu_questions}}
+          </div>
+        </details>
+        <a href="{{root}}bibliography/" data-keywords="papers publications talks citations posters research">bibliography,</a>
+        <details>
+          <summary>etc.</summary>
+          <div class="popup">
+{{menu_etc}}
+          </div>
+        </details>
+        <button type="button" id="find" class="icon" aria-label="Search" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.7"/><path d="m16 16 6 6"/></svg>
+          <span>Search</span>
+        </button>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+{{content}}
+    </main>
+{{#motion}}
+    <button class="icon" id="motion" type="button" aria-label="Pause animation" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/><path d="m9 5 10 7-10 7Z"/></svg>
+    </button>
+{{/motion}}
+  </div>
+  <dialog id="search" aria-labelledby="search-label">
+    <form method="dialog">
+      <label id="search-label" for="query">Search cacodcar.com</label>
+      <button class="icon" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </form>
+    <input autofocus type="search" id="query" placeholder="Search questions, papers and resources" autocomplete="off">
+    <p role="status"></p>
+    <ul id="results"></ul>
+  </dialog>
+  <script src="{{root}}assets/navigation.js"></script>
+{{#motion}}
+  <script src="{{root}}assets/tide.js"></script>
+  <script src="{{root}}assets/shore.js"></script>
+{{/motion}}
+{{script}}</body>
+</html>

@@ -1,0 +1,20 @@
+$if(archive)$
+      <h1>$title$</h1>
+      $body$
+      <ul class="article-list">
+$for(questions)$
+        <li>
+          <a href="$questions.url$">$questions.title$</a>
+          <time datetime="$questions.iso$">$questions.published$</time>
+        </li>
+$endfor$
+      </ul>
+$else$
+      <a class="back" href="index.html" aria-label="Back to the inFAQs archive">inFAQs</a>
+      <h1>$title$</h1>
+      <p class="byline">$for(author-meta)$<span>$author-meta$</span>$endfor$ <time datetime="$date-meta$">$date$</time></p>
+      <article>
+        $body$
+      </article>
+      <footer><a class="back" href="index.html" aria-label="Back to the inFAQs archive">inFAQs</a></footer>
+$endif$

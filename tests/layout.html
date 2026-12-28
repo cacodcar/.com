@@ -1,0 +1,262 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><title>Homepage checks</title>
+<style>
+body{background:#ddd;color:#15262a;font:14px system-ui;margin:0}
+table{border-collapse:collapse}
+td,th{padding:.3em .6em;border:1px solid gray}
+iframe{border:0;display:block;transform-origin:top left}
+button{margin:.55em}
+</style>
+<h1>Homepage checks</h1>
+<table><thead><tr><th>Page</th><th>Width</th><th>Font</th><th>Layout errors</th><th>Images</th><th>Menus</th><th>Play</th><th>Search</th></tr></thead><tbody></tbody></table>
+<div id="status" role="status">Running</div>
+<div id="actions"></div><iframe title="Test viewport"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const statusLine = document.querySelector("#status");
+const presets = [[320,100],[384,100],[390,100],[432,100],[480,100],[538,100],[736,100],[737,100],[768,100],[960,100],[961,100],[1440,100],[390,200],[1024,100]];
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function openPage(w, txt, src, fixture) {
+  frame.width = w;
+  frame.height = w > 700 ? 940 : 844;
+  frame.style.transform = "scale("+Math.min(1,(innerWidth-15)/w)+")";
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.src = src;
+    if (fixture) frame.srcdoc = fixture;
+    else frame.removeAttribute("srcdoc");
+  });
+  const d = frame.contentDocument;
+  d.documentElement.style.fontSize = txt+"%";
+  await d.fonts.ready;
+  for (let i=0; i<50 && d.querySelector("#motion")?.hidden; i++) await wait(50);
+  await wait(120);
+  return d;
+}
+
+async function check(w,txt,src) {
+  const d = await openPage(w,txt,src);
+  const el = id => d.getElementById(id);
+  const items = [...d.querySelectorAll("a,button,img,h1,h2,summary,.tagline")];
+  const errors = items.filter(item => {
+    const b = item.getBoundingClientRect();
+    return b.width>0 && (b.left<-.5 || b.right>w+.5);
+  }).map(x => x.textContent.trim().slice(0,12) || x.id);
+  if (d.documentElement.scrollWidth > d.documentElement.clientWidth) errors.push("scroll");
+  const menu = el("menu");
+  const narrow = !menu.hidden;
+  const motion = el("motion");
+  const icon = motion.querySelector("svg").getBoundingClientRect();
+  for (const node of [el("name"),d.querySelector(".tagline")]) {
+    const range = d.createRange();
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) {
+      if (r.left < icon.right && r.right > icon.left && r.top < icon.bottom && r.bottom > icon.top)
+        errors.push("motion overlap");
+    }
+  }
+  const lineHeight = parseFloat(frame.contentWindow.getComputedStyle(el("name")).lineHeight);
+  if (el("name").offsetHeight > lineHeight*1.5) errors.push("name wrapped");
+  if (w<=736 && txt===100) {
+    const sea = el("shore");
+    const density = sea.width/sea.clientWidth;
+    if (Math.abs(density-Math.min(4,frame.contentWindow.devicePixelRatio)) > .01)
+      errors.push("lost wave resolution");
+    if (frame.contentWindow.getComputedStyle(sea).maskImage !== "none")
+      errors.push("wave mask");
+    // Read the water layer alone. Stars and text cannot satisfy this check.
+    for (const selector of ["h1",".tagline",".contacts"]) {
+      const box = d.querySelector(selector).getBoundingClientRect();
+      const row = Math.round((box.top-sea.getBoundingClientRect().top)*density);
+      const band = sea.getContext("2d").getImageData(0,row,sea.width,Math.ceil(box.height*density));
+      let ink=0;
+      for (let i=3;i<band.data.length;i+=4) if (band.data[i]>9) ink++;
+      if (ink < sea.width/5) errors.push("missing waves at "+selector);
+    }
+  }
+  const initial = motion.dataset.paused;
+  motion.click();
+  const works = !motion.hidden && initial!==motion.dataset.paused;
+  if (motion.dataset.paused==="false") motion.click();
+  const top = el("name").getBoundingClientRect().top;
+  const nav = el("navigation");
+  const home = nav.querySelector(".start");
+  function checkHeader() {
+    if (narrow && nav.getBoundingClientRect().bottom >= el("name").getBoundingClientRect().top)
+      errors.push("menu covers name");
+    if (nav.scrollWidth > nav.clientWidth + 1) errors.push("menu clipped");
+  }
+  if (narrow) menu.click();
+  if (home.innerText !== "...," || frame.contentWindow.getComputedStyle(home).fontSize==="0px")
+    errors.push("home label");
+  checkHeader();
+  if (d.querySelectorAll(".citation").length !== 4 ||
+      !d.querySelector("#questions a[href='inFAQs/']"))
+    errors.push("missing links");
+  const summary = d.querySelector("nav summary");
+  summary.click();
+  checkHeader();
+  const links = d.querySelectorAll("a[href*='gist.github.com']");
+  const menus = links.length===11 && links[0].getBoundingClientRect().width>0;
+  el("find").click();
+  let search = el("search").open && el("query")===d.activeElement;
+  for (const [term,expected] of [["apples",1],["Gana",1],["tasks.json",1],["Bolivia",1],["109409",1],["Kakodkar",4],["no-such-lookup",0]]) {
+    el("query").value = term;
+    el("query").dispatchEvent(new Event("input"));
+    search &&= el("results").childElementCount===expected;
+  }
+  el("search").close();
+  if (narrow) menu.click();
+  frame.contentWindow.scrollTo(0,0);
+  if (Math.abs(top - el("name").getBoundingClientRect().top) > 1)
+    errors.push("position on close");
+  const tr = document.createElement("tr");
+  const images = [...d.images].every(i => i.naturalWidth>0);
+  for (const s of [src,w,txt,errors.join(",")||"none",images,menus,works,search]) {
+    const cell = document.createElement("td"); cell.textContent=s; tr.append(cell);
+  }
+  document.querySelector("tbody").append(tr);
+  return !errors.length && images && menus && works && search;
+}
+
+async function checkMotion() {
+  // Simulate both OS settings only in the disposable test frame.
+  frame.scrollIntoView({block:"start"});
+  const html = await (await fetch("standalone.html")).text();
+  const withPreference = reduced => html.replace('matchMedia("(prefers-reduced-motion: reduce)")',
+    '{matches:'+reduced+',addEventListener(){}}');
+  const fixture = withPreference(true);
+  if (html===fixture) throw Error("Missing reduced-motion fixture");
+  const d = await openPage(390,100,"about:blank",fixture);
+  const motion = d.querySelector("#motion");
+  // Sample the sand above the foam, waves below it and the separate star layer.
+  function snapshot(doc=d) {
+    const water = doc.getElementById("shore");
+    const w = water.width;
+    const crop = document.createElement("canvas");
+    function band(x,y,width,height) {
+      crop.width = width;
+      crop.height = height;
+      crop.getContext("2d").drawImage(water,-Math.floor(x),-Math.floor(y));
+      return crop.toDataURL();
+    }
+    return [band(.75*w,.16*w,.24*w,.14*w),band(0,.56*w,w,.5*w),
+      doc.getElementById("sky").toDataURL()];
+  }
+  const still = snapshot();
+  await wait(220);
+  const reduced = !motion.hidden && motion.dataset.paused==="true" && snapshot().every((v,i) => v===still[i]);
+  // Wait for the actual bitmap. A desktop scrollbar reduces the CSS viewport.
+  const sea = d.getElementById("shore");
+  const originalWidth = sea.width;
+  async function resizeTo(width) {
+    const previous = sea.width;
+    frame.width = width;
+    for (let i=0; i<60 && sea.width===previous; i++) await wait(40);
+    return sea.width;
+  }
+  const wider = await resizeTo(432);
+  const restored = await resizeTo(390);
+  const stable = wider>originalWidth && restored===originalWidth &&
+    snapshot().every((v,i) => v===still[i]);
+  async function isMoving(doc,initial) {
+    const deadline = performance.now()+5000;
+    do {
+      await wait(450);
+      if (snapshot(doc).every((v,i) => v!==initial[i])) return true;
+    } while (performance.now()<deadline);
+    return false;
+  }
+  motion.click();
+  const moves = await isMoving(d,still);
+  motion.click();
+  const frozen = snapshot();
+  await wait(230);
+  const paused = motion.dataset.paused==="true" && snapshot().every((v,i) => v===frozen[i]);
+  const next = snapshot(await openPage(390,100,"about:blank",fixture));
+  const fresh = next[0]!==still[0] && next[2]!==still[2] && next[1]===still[1];
+  const normal = await openPage(390,100,"about:blank",withPreference(false));
+  const control = normal.querySelector("#motion");
+  const autoplay = !control.hidden && control.dataset.paused==="false" &&
+    control.getAttribute("aria-label")==="Pause animation" && await isMoving(normal,snapshot(normal));
+  statusLine.textContent = "Autoplay "+autoplay+", reduced motion "+reduced+", moving "+moves+", paused "+paused+
+    ", stable on resize "+stable+", fresh dots "+fresh;
+  return autoplay && reduced && moves && paused && stable && fresh;
+}
+async function checkLibrary() {
+  for (const [width,zoom] of [[390,100],[1440,100],[390,200]]) {
+    const doc = await openPage(width,zoom,"bibliography/");
+    const form = doc.querySelector("#filters");
+    const rows = () => [...doc.querySelectorAll("ol li:not([hidden])")];
+    const change = (name,value) => {
+      const field = form.elements[name];
+      field.value = value;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    };
+    const shore = doc.querySelector("#shore").height;
+    if (doc.documentElement.scrollWidth > width || rows().length !== 53)
+      throw Error("Publications layout at "+width+" / "+zoom);
+    change("type","Articles");
+    change("year","2026");
+    const first = rows()[0];
+    if (rows().length !== 2 || first.id !== "doi_d5bb52124bae") throw Error("Filter");
+    change("sort","oldest");
+    if (rows()[1] !== first) throw Error("Sort");
+    change("q","Bolivia");
+    if (rows().length !== 1 || rows()[0] !== first) throw Error("Search");
+    change("q","absent-title");
+    await wait(200);
+    if (rows().length || !doc.querySelector("#export").disabled ||
+        doc.querySelector("#shore").height !== shore) throw Error("Empty results or moved shoreline");
+    form.reset();
+    if (rows().length !== 53 || frame.contentWindow.location.search) throw Error("Reset");
+  }
+}
+async function checkEtc() {
+  for (const [width,zoom] of [[320,100],[390,200],[1440,100]]) {
+    const doc = await openPage(width,zoom,"etc/");
+    const drawings = [...doc.querySelectorAll(".drawings a")];
+    const viewer = doc.querySelector("#sketch");
+    const player = doc.querySelector(".playlist iframe");
+    if (player.clientWidth < 280 || player.clientHeight !== 352 ||
+        player.clientWidth !== player.parentElement.clientWidth ||
+        !doc.querySelector(".playlist a").getClientRects().length)
+      throw Error("Spotify player or direct link at "+width+" / "+zoom);
+    if (doc.documentElement.scrollWidth > width || drawings.length !== 4 ||
+        drawings.some(link => !link.querySelector("img").naturalWidth))
+      throw Error("Etc. layout or missing image at "+width+" / "+zoom);
+    drawings[0].focus();
+    drawings[0].click();
+    if (!viewer.open || viewer.scrollWidth > viewer.clientWidth)
+      throw Error("Sketchbook layout at "+width+" / "+zoom);
+    viewer.querySelector('[data-step="-1"]').click();
+    if (viewer.querySelector("img").src !== drawings.at(-1).href) throw Error("Previous spread");
+    viewer.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight"}));
+    if (viewer.querySelector("img").src !== drawings[0].href) throw Error("Next spread");
+    viewer.querySelector(".icon").click();
+    if (viewer.open || doc.activeElement !== drawings[0]) throw Error("Sketchbook focus");
+  }
+}
+async function run() {
+  let ok = true;
+  for (const src of ["index.html","standalone.html"]) {
+    for (const [w,txt] of presets) {
+      const passed = await check(w,txt,src);
+      ok &&= passed;
+    }
+  }
+  await checkLibrary();
+  await checkEtc();
+  const motion = await checkMotion();
+  statusLine.textContent += ok && motion ? " — passed" : " — failed";
+  for (const p of presets) {
+    const b = document.createElement("button");
+    b.textContent = p.join(" / ");
+    b.onclick = () => openPage(...p,"standalone.html");
+    document.querySelector("#actions").append(b);
+  }
+  await openPage(390,100,"standalone.html");
+}
+run().catch(error => statusLine.textContent="Failure "+error);
+</script></html>

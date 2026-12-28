@@ -1,0 +1,16 @@
+      <h1>Publications</h1>
+      <div class="profiles">
+        <a href="https://scholar.google.com/citations?user=KfIvcG4AAAAJ">Scholar</a>
+        <a href="https://parametric.tamu.edu/people/bio/?name=rahul">Pistikopoulos group link</a>
+      </div>
+      <div id="library">
+        <form id="filters" autocomplete="off" hidden>
+          <label>Type<select name="type"><option value="">All types</option>{{types}}</select></label>
+          <label>Year<select name="year"><option value="">All years</option>{{years}}</select></label>
+          <label>Search<input type="search" name="q" placeholder="Title, author, venue, DOI or key"></label>
+          <label>Sort<select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+          <button type="reset">Clear</button>
+        </form>
+        <div class="selection"><span role="status"></span><button id="export" hidden>Download BibTeX</button></div>
+{{sections}}
+      </div>

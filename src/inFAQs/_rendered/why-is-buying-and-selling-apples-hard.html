@@ -1,0 +1,106 @@
+<html><head></head><body><a class="back" href="index.html" aria-label="Back to the inFAQs archive">inFAQs</a>
+      <h1>Why is buying and selling apples hard?</h1>
+      <p class="byline"><span>Rahul Kakodkar</span> <time datetime="2025-11-16">November 16, 2025</time></p>
+      <article>
+        <p>Non-linearity can arise when the relation between two aspects of a system does not does not scale 1: some real number. Take the example of buying apples. A grocer will charge you a price <strong>x</strong> for each apple. The amount you pay for apples is a calculation based on the number of apples you purchase, a <em>decision</em>, and the cost of one apple , a <em>parameter</em>. Generally a calculation is given by:</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 1, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝐯</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">P</mi><mo>,</mo><mi>𝐯</mi><mo>,</mo><msup><mover><mi>𝐯</mi><mo accent="true">̇</mo></mover><mi>′</mi></msup><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>f</mi><mi>n</mi><mi>c</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">
+        \dot{\mathbf{v}} = f(\mathrm{P}, \mathbf{v}, \dot{\mathbf{v}}^{\prime}) \text{    } \dots fnc1
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 2, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐯</mi><mtext mathvariant="normal">- decision variable set</mtext></mrow><annotation encoding="application/x-tex">
+        \mathbf{v}\text{- decision variable set}
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 3, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝐯</mi><mo accent="true">̇</mo></mover><mtext mathvariant="normal">- calculated variable set</mtext></mrow><annotation encoding="application/x-tex">
+        \dot{\mathbf{v}}\text{- calculated variable set}
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 4, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">P</mi><mtext mathvariant="normal">- parameter set</mtext></mrow><annotation encoding="application/x-tex">
+        \mathrm{P}\text{- parameter set}
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 5, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mtext mathvariant="normal">- </mtext><mspace width="0.333em"></mspace></mrow><msup><mi>n</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> order calculation</mtext></mrow></mrow><annotation encoding="application/x-tex">
+        f \text{- } n^{th} \text{ order calculation}
+        </annotation></semantics></math></p>
+        </div>
+        <p>For buying apples from you local grocer. The calculation is given by multiplying the cost with the amount of apples purchased.</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 6, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">𝐭𝐨𝐭𝐚𝐥 𝐜𝐨𝐬𝐭</mtext><mo>=</mo><mtext mathvariant="normal">Cost of one apple</mtext><mo>⋅</mo><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬 𝐩𝐮𝐫𝐜𝐡𝐚𝐬𝐞𝐝</mtext><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">
+        \textbf{total cost} = \text{Cost of one apple} \cdot \textbf{\# of apples purchased} \text{    } \dots cns1
+        </annotation></semantics></math></p>
+        </div>
+        <p><strong>total cost</strong> is a calculated variable that is a function of the <strong># of apples purchased</strong> and the Cost of one apple. This scales linearly, which basically means that if we plot <strong>total cost</strong> vs.&nbsp;<strong># of apples purchased</strong>. It will be a straight line, see fig (a).</p>
+        <div class="apple-figures">
+        <div class="apple-figure">
+        <div class="quarto-figure quarto-figure-center">
+        <figure>
+        <p><img src="assets/figures/single-price.png" alt="Total cost versus number of apples purchased under a single price scheme."></p>
+        <figcaption>Total cost versus number of apples purchased under a single price scheme.</figcaption>
+        </figure>
+        </div>
+        <ol type="a">
+        <li>Single Price Scheme</li>
+        </ol>
+        </div>
+        <div class="apple-figure">
+        <div class="quarto-figure quarto-figure-center">
+        <figure>
+        <p><img src="assets/figures/wholesale-discount.png" alt="Total cost versus number of apples purchased with a wholesale discount."></p>
+        <figcaption>Total cost versus number of apples purchased with a wholesale discount.</figcaption>
+        </figure>
+        </div>
+        <ol start="2" type="a">
+        <li>Discount for Wholesale Price Scheme</li>
+        </ol>
+        </div>
+        </div>
+        <p>which can look something like:</p>
+        <p>Now say the grocer gives you a discounted price for purchasing a large quantity, what the grocer is offering is basically to reduce the cost of the apples as a function of <strong># of apples purchased,</strong> see fig (b). Put mathematically:</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 7, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝐭</mi><mi>𝐨</mi><mi>𝐭</mi><mi>𝐚</mi><mi>𝐥</mi><mspace width="0.222em"></mspace><mi>𝐜</mi><mi>𝐨</mi><mi>𝐬</mi><mi>𝐭</mi></mrow><mo>=</mo><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mrow><mo>≤</mo><mn>9</mn></mrow></msub><mo>⋅</mo><msub><mtext mathvariant="normal">Cost</mtext><mrow><mo>≤</mo><mn>9</mn></mrow></msub><mo>+</mo><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mrow><mo>&gt;</mo><mn>9</mn></mrow></msub><mo>⋅</mo><msub><mtext mathvariant="normal">Cost</mtext><mrow><mo>&gt;</mo><mn>9</mn></mrow></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">
+        \mathbf{total \ cost} = \textbf{\# of apples}_{\leq 9} \cdot \text{Cost}_{\leq 9} + \textbf{\# of apples}_{&gt; 9} \cdot \text{Cost}_{&gt; 9} \text{    } \dots cns2
+        </annotation></semantics></math></p>
+        </div>
+        <p>Your bill now also depends on which bin your choice lands you in: (1) less than or equal to 9 apples, or (2) greater than 9. Also, notice that it makes sense to buy 10 apples for 30 bucks as buying 9 costs you 36. Fair to say that the grocer only allows whole apples to be bought, so the feasible region formed by the variable is:</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 8, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℝ</mi><mrow><mo>≥</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">
+        \mathbb{R}_{\geq 1}
+        </annotation></semantics></math></p>
+        </div>
+        <p>Additional constraints are needed <strong>x</strong> is a binary variable that, if 1, asserts that the decision is being taken in a particular bin; which in this case lets us know whether more than 9 apples were bought. <em>cns3</em> and <em>4</em>, provide a bound on the integer variables; <em>cns5</em> ensures that you are either less than or equal to 9 or more than 9 apples… which makes it consistent with reality.</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 9, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mrow><mo>≤</mo><mn>9</mn></mrow></msub><mo>≤</mo><mn>9</mn><mo>⋅</mo><msub><mi>𝐱</mi><mrow><mi>#</mi><mo>≤</mo><mn>9</mn></mrow></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">
+        \textbf{\# of apples}_{\leq 9} \leq 9 \cdot \mathbf{x}_{\# \leq 9} \text{    } \dots cns3
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 10, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mrow><mo>&gt;</mo><mn>9</mn></mrow></msub><mo>≥</mo><mn>9</mn><mo>⋅</mo><msub><mi>𝐱</mi><mrow><mi>#</mi><mo>&gt;</mo><mn>9</mn></mrow></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">
+        \textbf{\# of apples}_{&gt; 9} \geq 9 \cdot \mathbf{x}_{\# &gt; 9} \text{    } \dots cns4
+        </annotation></semantics></math></p>
+        </div>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 11, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐱</mi><mrow><mi>#</mi><mo>≤</mo><mn>9</mn></mrow></msub><mo>+</mo><msub><mi>𝐱</mi><mrow><mi>#</mi><mo>&gt;</mo><mn>9</mn></mrow></msub><mo>≤</mo><mn>1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">
+        \mathbf{x}_{\# \leq 9} + \mathbf{x}_{\# &gt; 9} \leq 1 \text{    } \dots cns5
+        </annotation></semantics></math></p>
+        </div>
+        <p>The optimal solution of this simple optimization problem is to buy nothing at all, congrats! Problems require a ‘push’, a motive if I may. This could be driven by some percieved profit or a necessity such as meeting a demand for an essential product. Take for example</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 12, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mo>≥</mo><mn>13</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">
+        \textbf{\# of apples} \geq 13 \text{    } \dots cns6
+        </annotation></semantics></math></p>
+        </div>
+        <p>Congrats again! you have no decision to make, or in scientific terms your problem has no degrees of freedom. You have one, 5 constraints (<em>cns</em>2-6) and 5 variables. This is to say that the feasible region is a point (<strong># of apples</strong> = 13). What happens if you want to sell these? The business person in you may want to make a profit, which can even make the demand irrelevant. If you levy a price structure similar to the grocer, i.e.&nbsp;given a discount for large purchases. Your profit will be a function of how much the other person(s) purchases from you.</p>
+        <div class="equation" tabindex="0" role="region" aria-label="Equation 13, scroll horizontally if needed">
+        <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">𝐭𝐨𝐭𝐚𝐥 𝐩𝐫𝐨𝐟𝐢𝐭</mtext><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>P</mi><mi>e</mi><mi>o</mi><mi>p</mi><mi>l</mi><mi>e</mi></mrow></munder><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mtext mathvariant="normal">you sold x</mtext></msub><mo>⋅</mo><mtext mathvariant="normal">Selling Price</mtext><mo>−</mo><msub><mtext mathvariant="bold">#𝐨𝐟 𝐚𝐩𝐩𝐥𝐞𝐬</mtext><mtext mathvariant="normal">grocer sold you</mtext></msub><mo>⋅</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> </mtext><mspace width="0.333em"></mspace></mrow><mi>…</mi><mi>c</mi><mi>n</mi><mi>s</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">
+        \textbf{total profit} = \sum_{x \in People} \textbf{\# of apples}_{\text{you sold x}}\cdot \text{Selling Price} - \textbf{\# of apples}_{\text{grocer sold you}} \cdot \mathrm{Cost} \text{    } \dots cns7
+        </annotation></semantics></math></p>
+        </div>
+        <p>There is however a small problem, now you dont have control over how much you profit because you are subject to the whims of other people. However, you can try to predict how much your market compatriots may buy from you. You could, say, look at historic data and forecast demand.. but how sure can you be. The data could be skewed, prediction algorithms are imperfect, you being a human are capable of mistakes, and even if you do everything right the state of the system’s state may change. Say a disruption occurs when the apple seller’s association go on a strike resulting in a short supply. This had never happened before and you did not even have the chance to prepare for it. You could pass on the increased cost to your customer but they could choose to buy fewer apples. There are attempts at preparing for such things but you can never be too sure because you are solving for a future that by definition has not happened yet. <strong>And that is why buying and selling apples is hard!</strong></p>
+      </article>
+      <footer><a class="back" href="index.html" aria-label="Back to the inFAQs archive">inFAQs</a></footer>
+</body></html>
