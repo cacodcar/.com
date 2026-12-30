@@ -102,18 +102,24 @@ h1 {
 .contacts a {display:grid;place-items:center;width:3em;height:3em;border-radius:.5em}
 .contacts img {
   width:2em;
-  filter:drop-shadow(0 1px 0 #7d919caa) drop-shadow(0 3px 3px #00070aab);
+  filter:drop-shadow(0 1px .15px #8fa9b1)
+         drop-shadow(0 1.5px .15px #69858d)
+         drop-shadow(0 1.5px .15px #405e67)
+         drop-shadow(0 5px 3px #00080be6);
 }
 .contacts a:nth-child(2) img {width:2.125em}
 .contacts a:nth-child(3) img {width:1.8em}
 .contacts a:last-child img {width:2.2em}
+.contacts a:active img {
+  filter:drop-shadow(0 1px 0 #7e9da3) drop-shadow(0 1px 1px #000c10);
+}
 @media (prefers-reduced-motion:no-preference) {
-  .contacts img {transition:transform .15s ease}
+  .contacts img {transition:transform .12s ease}
   .contacts a:focus-visible img {transform:translateY(-2px)}
   @media (hover:hover) {
     .contacts a:hover img {transform:translateY(-2px)}
   }
-  .contacts a:active img {transform:translateY(1px)}
+  .contacts a:active img {transform:translateY(3px);transition:none}
 }
 .questions,.software,.publications {margin-top:clamp(5.6rem,8.31vw,9.25rem)}
 h2 {font-size:clamp(2.45rem,3.82vw,3.85rem);line-height:1.18;letter-spacing:-.02em;margin-inline-start:-.035em}
