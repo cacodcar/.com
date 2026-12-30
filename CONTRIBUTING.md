@@ -19,7 +19,7 @@ python3 tools/bundle.py Cacodcar-Homepage.html
 
 The bundle contains only the homepage. Use the local server above to explore the full site, including the bibliography, inFAQs and Etc.
 
-The bundle embeds Cormorant Garamond variable Latin fonts from @fontsource-variable/cormorant-garamond 6.0.1 and the GitHub mark from @primer/octicons 19.44.0. The SIL Open Font License and the icon’s MIT license travel with those assets.
+The bundle embeds Cormorant Garamond from @fontsource-variable/cormorant-garamond 6.0.1. The Scholar icon uses the Google Scholar glyph from [Academicons 1.9.4](https://jpswalsh.github.io/academicons/). Both fonts use the SIL Open Font License 1.1. The GitHub mark from @primer/octicons 19.44.0 and the filled envelope from [Tabler Icons](https://github.com/tabler/tabler-icons) include their MIT notices in the SVG files.
 
 ## Editing
 
