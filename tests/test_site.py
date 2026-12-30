@@ -14,6 +14,7 @@ class Links(HTMLParser):
         self.urls = []
         self.resources = []
         self.frames = []
+        self.image_labels = {}
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
@@ -31,6 +32,8 @@ class Links(HTMLParser):
             self.resources.append(attrs["href"])
         elif "src" in attrs:
             self.resources.append(attrs["src"])
+            if tag == "img":
+                self.image_labels[attrs["src"]] = attrs.get("alt")
 
 
 class WebsiteTests(unittest.TestCase):
@@ -38,7 +41,6 @@ class WebsiteTests(unittest.TestCase):
         html = build.build()
         self.assertEqual(html, (bundle.ROOT / "index.html").read_text())
         self.assertIn("I build software to optimize systems under uncertainty</p>", html)
-        self.assertIn(">Scholar</a>", html)
         self.assertIn(">My Stuff:</h2>", html)
         self.assertIn("<em>answers to questions nobody asked me</em>:", html)
         self.assertNotIn("test.html", html)
@@ -51,6 +53,15 @@ class WebsiteTests(unittest.TestCase):
                 self.assertTrue(url.startswith(("https://", "mailto:", "bibliography/", "inFAQs/", "etc/#")))
         for resource in links.resources:
             self.assertTrue((bundle.ROOT / urlsplit(resource).path).is_file())
+
+    def test_profile_links(self):
+        home = Links(build.build())
+        for icon, label in (("github", "GitHub"), ("scholar", "Google Scholar"),
+                            ("linkedin", "LinkedIn"), ("email", "Email")):
+            self.assertEqual(home.image_labels[f"assets/{icon}.svg"], label)
+        orcid = "https://orcid.org/0000-0002-4139-083X"
+        self.assertNotIn(orcid, home.urls)
+        self.assertEqual(Links(build.build(bibliography=True)).urls.count(orcid), 1)
 
     def test_embedded_assets(self):
         page = bundle.bundle()

@@ -96,16 +96,25 @@ h1 {
 }
 .contacts,.marks {display:flex;align-items:flex-start;justify-content:space-between;color:var(--mist)}
 .contacts {
-  width:min(100%,48vw,48rem);margin-top:clamp(3.25rem,5.15vw,6rem);
+  width:min(100%,20em);margin-top:clamp(3.25rem,5.15vw,6rem);
   font-size:clamp(1.22rem,1.67vw,1.75rem);
 }
-.contacts a,.marks a {display:grid;justify-items:center;align-items:center;gap:.45em;text-align:center}
-.contacts a {width:3.82em;grid-template-rows:2.68em auto}
-.contacts img {width:1.92em}
-.contacts a:first-child img {width:1.72em}
-.contacts a:nth-child(2) img {width:2em}
-.contacts a:nth-child(3) img {width:1.66em}
-.contacts a:hover img,.marks a:hover .project-logo {filter:brightness(1.15)}
+.contacts a {display:grid;place-items:center;width:3em;height:3em;border-radius:.5em}
+.contacts img {
+  width:2em;
+  filter:drop-shadow(0 1px 0 #7d919caa) drop-shadow(0 3px 3px #00070aab);
+}
+.contacts a:nth-child(2) img {width:2.125em}
+.contacts a:nth-child(3) img {width:1.8em}
+.contacts a:last-child img {width:2.2em}
+@media (prefers-reduced-motion:no-preference) {
+  .contacts img {transition:transform .15s ease}
+  .contacts a:focus-visible img {transform:translateY(-2px)}
+  @media (hover:hover) {
+    .contacts a:hover img {transform:translateY(-2px)}
+  }
+  .contacts a:active img {transform:translateY(1px)}
+}
 .questions,.software,.publications {margin-top:clamp(5.6rem,8.31vw,9.25rem)}
 h2 {font-size:clamp(2.45rem,3.82vw,3.85rem);line-height:1.18;letter-spacing:-.02em;margin-inline-start:-.035em}
 h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.35em}
@@ -114,7 +123,8 @@ h2 em {font-size:.59em;letter-spacing:0;color:var(--mist);margin-inline-start:.3
 .questions li a {display:inline-flex;align-items:center;min-height:2.75rem}
 .questions a:hover,.popup a:hover,#results a:hover {text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
 .marks {width:86%;margin-top:clamp(2.12rem,3.3vw,3.9rem);font-size:clamp(1.22rem,1.73vw,1.85rem)}
-.marks a {gap:.4em;line-height:1.25;text-wrap:balance}
+.marks a {display:grid;place-items:center;gap:.4em;text-align:center;line-height:1.25;text-wrap:balance}
+.marks a:hover .project-logo {filter:brightness(1.15)}
 /* Each original PNG contains the icon on the left and the wordmark on the right. */
 .project-logo {display:grid;justify-items:center;gap:.4em}
 .project-logo::before,.project-logo::after {content:"";background:var(--logo) no-repeat}
@@ -184,7 +194,6 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   body:not(.enhanced) header,body:not(.enhanced) nav {flex-wrap:wrap}
   body:not(.enhanced) .popup {position:static;max-width:79vw}
   .tagline {font-size:min(3.4vw,1.75rem)}
-  .contacts {width:min(74%,34rem)}
   .marks {width:100%}
 }
 @media(max-width:46rem) {
@@ -195,8 +204,7 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .brand img {width:2em}
   h1 {font-size:min(13.62vw,15.6cqw,5.5rem);letter-spacing:-.021em;margin-top:clamp(8.5rem,46vw,16.25rem)}
   .tagline {font-size:clamp(1.25rem,6.64vw,1.92rem);margin-top:2.25rem;line-height:1.44;text-wrap:balance}
-  .contacts {width:100%;max-width:30rem;font-size:clamp(1rem,4.25vw,1.35rem);margin-top:3.55rem}
-  .contacts a {width:auto;min-width:2.9em}
+  .contacts {font-size:clamp(1rem,4.25vw,1.35rem);margin-top:3.55rem}
   .questions,.software,.publications {margin-top:6.25rem}
   h2 {font-size:clamp(2.2rem,9.5vw,3rem)}
   #questions span {display:block;line-height:.86;margin-top:.2em;text-wrap:balance}
@@ -211,20 +219,18 @@ dialog p {font-size:1.05rem;color:var(--mist)}
   .publications li+li {margin-top:2.7rem}
 }
 @container(max-width:20.6rem){
-  .contacts {flex-wrap:wrap;gap:1em .6em}
-  .contacts a {min-width:3.15em}
   h1 {font-size:15.3cqw}
 }
 @container(max-width:17.8rem){
   .brand {font-size:1rem;margin:0}
   .brand img {width:1.58em}
   header {gap:.25rem}
-  .contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container(max-width:17rem){
   .marks {display:grid;justify-content:center;gap:2rem}
 }
 @container(max-width:13rem){
+  .contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;row-gap:.5em}
   #motion {right:0;width:1.6rem;height:1.6rem;background:var(--sea)}
   #motion svg {width:1rem}
   nav.compact {padding:.4rem .6rem;font-size:1rem}
